@@ -1,4 +1,6 @@
-import express from 'express'
+import express from 'express';
+import cors from 'cors';
+
 import { connectDB } from './config/db.js';
 import productRouter from './routes/product.router.js';
 import orderRouter from './routes/order.router.js';
@@ -19,10 +21,14 @@ app.use(express.json());
 // מקבל באדי מסוג טופס, אם רוצים להעלות תמונה/קובץ - FormData
 app.use(express.urlencoded({ extended: true }));
 
+// הרשאה לכל קליינט
+app.use(cors());
+// הרשאה לקליינט ספציפי
+// app.use(cors({ origin: 'http://localhost:5173' }));
 
 // 2. מה לעשות בכל ניתוב
 app.get('/', (req, res) => {
-    res.send('Hello World')
+    res.send('Hello From Server!!!!!!!!!!')
 });
 
 // יפעיל רק על מה שבא אח"כ
