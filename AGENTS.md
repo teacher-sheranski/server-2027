@@ -19,6 +19,8 @@
 - Run the unit test suite: `npm test` (`vitest run`).
 - Unit test files use the `*.test.js` suffix and live beside the source files they test.
 - Unit tests must not import `app.js` or require a running Express server or MongoDB instance.
+- Never use deprecated APIs or package features. Before choosing an API, check whether it is marked deprecated in the installed package types or documentation; prefer the current supported equivalent.
+- In Vitest assertions, use `toThrow` rather than the deprecated `toThrowError`.
 - Start the development server with `.env` loading and file watching: `npm run dev`.
 - Start the server normally: `npm start`.
 - The server uses `PORT` (defaults to `4000`) and `MONGO_URI` (the default is configured in `config/db.js`).
