@@ -15,8 +15,16 @@
 - Preserve response shapes and status codes used by the existing code (for example, `201` for creation and `404` when a resource is not found). Validate IDs before ID-based operations, and also check whether the document exists.
 
 ## Running and Testing
-- Install dependencies: `npm install`.
+- Install locked dependencies: `npm ci`.
+- Run the unit test suite: `npm test` (`vitest run`).
+- Unit test files use the `*.test.js` suffix and live beside the source files they test.
+- Unit tests must not import `app.js` or require a running Express server or MongoDB instance.
 - Start the development server with `.env` loading and file watching: `npm run dev`.
 - Start the server normally: `npm start`.
 - The server uses `PORT` (defaults to `4000`) and `MONGO_URI` (the default is configured in `config/db.js`).
-- There is currently no test infrastructure; the `npm test` script is a placeholder that intentionally fails. Do not report it as a successful test, and add or update tests when test infrastructure is introduced.
+
+## Implementation Workflow
+- Run the tests after every implementation change.
+- If tests fail, fix the implementation and rerun them until they pass. If this takes more than five rounds, stop and ask the user to review.
+- When changing implementation code, do not modify the tests.
+- Commit only after the tests pass.
