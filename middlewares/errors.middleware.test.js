@@ -37,7 +37,7 @@ describe("error middleware", () => {
 
     it("creates a 404 error for an unknown path", () => {
         expect(() => pathNotFound({ url: "/missing", method: "GET" }, {}, vi.fn()))
-            .toThrowError(expect.objectContaining({
+            .toThrow(expect.objectContaining({
                 message: "/missing GET is not found",
                 status: 404,
                 type: "page-not-found",

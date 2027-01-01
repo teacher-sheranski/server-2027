@@ -152,12 +152,18 @@ describe("getOrderById", () => {
     });
 
     it("returns an existing order with populated product categories", async () => {
-        const order = { _id: "507f1f77bcf86cd799439011" };
+        const order = {
+            _id: "507f1f77bcf86cd799439011",
+            userId: "user-1",
+        };
         const populate = vi.fn().mockResolvedValue(order);
         Order.findById = vi.fn().mockReturnValue({ populate });
         const res = { json: vi.fn() };
 
-        await getOrderById({ params: { id: order._id } }, res);
+        await getOrderById({
+            params: { id: order._id },
+            userData: { _id: "user-1", role: "user" },
+        }, res);
 
         expect(populate).toHaveBeenCalledWith("products._id", "categories");
         expect(res.json).toHaveBeenCalledWith(order);
@@ -179,5 +185,36 @@ describe("getOrderById", () => {
         await expect(getOrderById({
             params: { id: "507f1f77bcf86cd799439011" },
         }, {})).rejects.toMatchObject({ status: 404, type: "not-found" });
+    });
+
+    it("rejects when a user tries to access another user's order", async () => {
+        const order = {
+            _id: "507f1f77bcf86cd799439011",
+            userId: "other-user",
+        };
+        const populate = vi.fn().mockResolvedValue(order);
+        Order.findById = vi.fn().mockReturnValue({ populate });
+
+        await expect(getOrderById({
+            params: { id: order._id },
+            userData: { _id: "user-1", role: "user" },
+        }, {})).rejects.toMatchObject({ status: 403, type: "auth" });
+    });
+
+    it("allows an admin to access another user's order", async () => {
+        const order = {
+            _id: "507f1f77bcf86cd799439011",
+            userId: "other-user",
+        };
+        const populate = vi.fn().mockResolvedValue(order);
+        Order.findById = vi.fn().mockReturnValue({ populate });
+        const res = { json: vi.fn() };
+
+        await getOrderById({
+            params: { id: order._id },
+            userData: { _id: "admin-1", role: "admin" },
+        }, res);
+
+        expect(res.json).toHaveBeenCalledWith(order);
     });
 });

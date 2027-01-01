@@ -36,7 +36,7 @@ describe("auth middleware", () => {
             { headers: { authorization: "Bearer invalid-token" } },
             {},
             vi.fn(),
-        )).toThrowError(expect.objectContaining({
+        )).toThrow(expect.objectContaining({
             message: "auth invalid",
             status: 401,
             type: "auth",
@@ -44,9 +44,27 @@ describe("auth middleware", () => {
     });
 
     it("rejects a request without an authorization header", () => {
-        expect(() => auth({ headers: {} }, {}, vi.fn())).toThrowError(
+        expect(() => auth({ headers: {} }, {}, vi.fn())).toThrow(
             expect.objectContaining({ status: 401, type: "auth" }),
         );
+    });
+
+    it("rejects a non-Bearer authorization scheme", () => {
+        expect(() => auth(
+            { headers: { authorization: "Basic valid-token" } },
+            {},
+            vi.fn(),
+        )).toThrow(expect.objectContaining({ status: 401, type: "auth" }));
+        expect(jwt.verify).not.toHaveBeenCalled();
+    });
+
+    it("rejects a malformed Bearer header", () => {
+        expect(() => auth(
+            { headers: { authorization: "Bearer" } },
+            {},
+            vi.fn(),
+        )).toThrow(expect.objectContaining({ status: 401, type: "auth" }));
+        expect(jwt.verify).not.toHaveBeenCalled();
     });
 });
 
@@ -64,10 +82,16 @@ describe("authAdmin middleware", () => {
             { userData: { role: "user" } },
             {},
             vi.fn(),
-        )).toThrowError(expect.objectContaining({
+        )).toThrow(expect.objectContaining({
             message: "auth invalid",
             status: 403,
             type: "auth",
         }));
+    });
+
+    it("rejects a request with missing user data", () => {
+        expect(() => authAdmin({}, {}, vi.fn())).toThrow(
+            expect.objectContaining({ status: 403, type: "auth" }),
+        );
     });
 });

@@ -10,7 +10,14 @@ import { env } from "../config/env.js";
 export const auth = (req, res, next) => {
     try {
         const { authorization } = req.headers;
-        const [, token] = authorization.split(' ');
+        if (typeof authorization !== "string") {
+            throw new Error("missing authorization header");
+        }
+
+        const [scheme, token, ...extra] = authorization.trim().split(/\s+/);
+        if (scheme?.toLowerCase() !== "bearer" || !token || extra.length > 0) {
+            throw new Error("invalid authorization header");
+        }
 
         const JWT_SECRET = env.JWT_SECRET;
         const user = jwt.verify(token, JWT_SECRET);
@@ -28,7 +35,7 @@ export const auth = (req, res, next) => {
 // אם יש כמה סוגי הרשאות באתר - פעולות שמורשות למנהל, פעולות למורה, פעולות לתלמיד
 // שיקבל את ההרשאה middleware creator במקום לשכפל ניצור
 export const authAdmin = (req, res, next) => {
-    if (req.userData.role !== 'admin') {
+    if (req.userData?.role !== 'admin') {
         // רשום למערכת עם הרשאה אחרת
         throw new AppError('auth invalid', 403, 'auth');
     }

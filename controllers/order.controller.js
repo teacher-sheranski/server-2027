@@ -50,6 +50,14 @@ export const getOrderById = async (req, res) => {
         throw new AppError("order not found", 404, "not-found");
     }
 
+    const currentUser = req.userData;
+    if (
+        currentUser?.role !== "admin"
+        && String(order.userId) !== String(currentUser?._id)
+    ) {
+        throw new AppError("not authorized to access this order", 403, "auth");
+    }
+
     return res.json(order);
 };
 
