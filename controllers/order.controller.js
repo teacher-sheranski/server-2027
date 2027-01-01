@@ -25,7 +25,7 @@ export const getAllOrders = async (req, res) => {
 
     const [orders, total] = await Promise.all([
         Order.find(cond).skip((page - 1) * limit).limit(limit),
-        Order.countDocuments(),
+        Order.countDocuments(cond),
     ]);
 
     return res.json({ data: orders, total });
