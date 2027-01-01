@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { errorHandler, pathNotFound } from "../../middlewares/errors.middleware.js";
+import { errorHandler, pathNotFound } from "./errors.middleware.js";
 
 describe("error middleware", () => {
     it("responds with the error status and JSON shape", () => {

@@ -7,7 +7,7 @@ vi.mock("jsonwebtoken", () => ({
 }));
 
 import jwt from "jsonwebtoken";
-import { auth, authAdmin } from "../../middlewares/auth.middleware.js";
+import { auth, authAdmin } from "./auth.middleware.js";
 
 describe("auth middleware", () => {
     beforeEach(() => {
@@ -41,6 +41,12 @@ describe("auth middleware", () => {
             status: 401,
             type: "auth",
         }));
+    });
+
+    it("rejects a request without an authorization header", () => {
+        expect(() => auth({ headers: {} }, {}, vi.fn())).toThrowError(
+            expect.objectContaining({ status: 401, type: "auth" }),
+        );
     });
 });
 

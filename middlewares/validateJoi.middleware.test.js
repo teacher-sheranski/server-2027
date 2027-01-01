@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { validateBody } from "../../middlewares/validateJoi.middleware.js";
-import { AppError } from "../../utils/AppError.js";
-import { productSchema } from "../../validations/product.validation.js";
+import { validateBody } from "./validateJoi.middleware.js";
+import { AppError } from "../utils/AppError.js";
+import { productSchema } from "../validations/product.validation.js";
 
 describe("validateBody", () => {
     it("replaces the request body with Joi's normalized value", () => {
