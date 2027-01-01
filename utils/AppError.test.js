@@ -11,10 +11,11 @@ describe("AppError", () => {
         expect(error.type).toBe("Server Error");
     });
 
-    it("stores custom status and type", () => {
-        const error = new AppError("Not found", 404, "Not Found");
+    it("stores a custom message, status and type", () => {
+        const error = new AppError("Custom failure message", 404, "Custom Error Type");
 
+        expect(error.message).toBe("Custom failure message");
         expect(error.status).toBe(404);
-        expect(error.type).toBe("Not Found");
+        expect(error.type).toBe("Custom Error Type");
     });
 });
