@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../../models/user.model.js", () => ({
+vi.mock("../models/user.model.js", () => ({
     default: vi.fn(),
 }));
-vi.mock("../../utils/jwt.js", () => ({
+vi.mock("../utils/jwt.js", () => ({
     createToken: vi.fn(),
 }));
 
-import User from "../../models/user.model.js";
-import { login, register } from "../../controllers/user.controller.js";
-import { createToken } from "../../utils/jwt.js";
+import User from "../models/user.model.js";
+import { login, register } from "./user.controller.js";
+import { createToken } from "../utils/jwt.js";
 
 describe("user controller", () => {
     beforeEach(() => {
@@ -85,6 +85,21 @@ describe("user controller", () => {
             message: "invalid username or password",
             status: 404,
         });
+        expect(createToken).not.toHaveBeenCalled();
+    });
+
+    it("rejects login when the user does not exist without creating a token", async () => {
+        User.findOne = vi.fn().mockResolvedValue(null);
+
+        await expect(login(
+            { body: { username: "missing-user", password: "password" } },
+            {},
+            vi.fn(),
+        )).rejects.toMatchObject({
+            message: "invalid username or password",
+            status: 404,
+        });
+
         expect(createToken).not.toHaveBeenCalled();
     });
 });
