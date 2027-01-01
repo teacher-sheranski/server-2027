@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node --env-file=.env app",
     "dev": "node --env-file=.env --watch app",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +22,7 @@
     "mongoose": "^9.11.4"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
     "vitest": "^5.1.1"
   }
 }

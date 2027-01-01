@@ -43,7 +43,7 @@ GitHub Actions מריץ את `npm ci` ואת `npm test` בכל push ובכל pul
 - ה-hook לשמירת הסיסמה ב-`user.model.js` אינו נבדק באופן ישיר.
 - `updatePassword` ב-user controller אינו ממומש כרגע.
 - אין עדיין בדיקות HTTP, Routes או מסד נתונים אמיתי.
-- אין מדידת אחוזי coverage, משום ש-provider של כיסוי עבור Vitest אינו מותקן.
+- ה-hook לשמירת הסיסמה והפונקציה `updatePassword` עדיין אינם מכוסים.
 
 המלצות מפורטות נמצאות ב-[TEST_RECOMMENDATIONS_HE.md](./TEST_RECOMMENDATIONS_HE.md).
 
@@ -55,5 +55,25 @@ GitHub Actions מריץ את `npm ci` ואת `npm test` בכל push ובכל pul
 Test Files  14 passed (14)
 Tests       55 passed (55)
 ```
+
+## תוצאת מדידת הכיסוי
+
+הרצת `npm run test:coverage` הניבה:
+
+```text
+Statements   : 94.07% (127/135)
+Branches     : 89.47% (51/57)
+Functions    : 91.66% (22/24)
+Lines        : 94.69% (125/132)
+```
+
+פירוט לפי שכבות:
+
+- Controllers: 96.29% Statements, 92.10% Branches
+- Config: 100% Statements, 87.50% Branches
+- Models: 66.66% Statements, 0% Branches
+- כיסוי כולל נמוך במיוחד ב-`user.model.js`, בעיקר עבור hook ההצפנה והמתודות.
+
+מסמך GitHub Actions מריץ את הבדיקות עם כיסוי ומעלה את תיקיית הדוח כ-artifact.
 
 בדיקות HTTP, routes/app ומסד נתונים אמיתי נדחות לשלב אינטגרציה נפרד.
