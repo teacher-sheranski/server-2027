@@ -11,11 +11,12 @@ const strongPasswordSchema = Joi.string()
 // sign in - התחברות של קיים
 // {username, password}
 export const signInSchema = Joi.object({
-    // חובה אחד מבין השניים
     username: Joi.string().optional(),
     email: Joi.string().optional(),
     password: Joi.string().required(),
-});
+})
+    // חובה אחד מבין השניים
+    .xor("username", "email");
 
 // register (sign up) - הרשמה של חדש
 // {username, password, repeatPassword, address, phone}
